@@ -47,7 +47,11 @@ opens under the `real:` line above it. A finding with no file keys on its subjec
 Never, from the main thread either: no `rm`, `git rm`, `-delete`, or truncation, since
 removing a file is the user's call, asked for as `needs-confirm. op: <command>.` The one
 exception is `killJoe`, which may delete a test file that `builderJoe` created. No test,
-linter, or hook run outside `testJoe`. No write outside the work reference.
+linter, or hook run outside `testJoe`. No write outside the work reference. No write to
+GitHub or any tracker: no `gh issue create`, `gh pr create`, comment, review, label,
+release, or `gh api` write. Read-only `gh` calls are fine. Findings are reported to the
+user, never filed. Work in the ticket's scope is fixed here, not offloaded to another
+ticket.
 
 ## Tests
 
@@ -90,7 +94,7 @@ A failing gate sends the work back to its owner.
 Deferred, never fixed:
 
 1. The reviewer emits one `side quest: <what>. <why>. [path:L<line>]` line.
-1. The main thread writes one `deferred` row and files one `gh issue create`, quoting the line, the repo, and the work reference.
+1. The main thread writes one `deferred` row and reports it to the user in the final summary, quoting the line and the work reference. Never file an issue, comment, or PR.
 1. No other agent touches it, or any out-of-scope code it notices.
 
 ## Agents

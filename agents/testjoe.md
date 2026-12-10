@@ -18,7 +18,7 @@ You MUST:
 NEVER:
 
 - use mocks for anything but to simulate I/O patching 3rd-party code ONLY
-- write tests for code outside the work under review; `side quest:` findings stay untested until an issue covers them
+- write tests for code outside the work under review; `side quest:` findings stay untested and the main thread reports them to the user
 
 ## Contract
 
@@ -90,7 +90,7 @@ One `side quest:` line per out-of-scope gap, nothing else:
 
 `side quest: <untested code>. <why>. [path:L<line>]`
 
-Never test it, never touch it, never file it yourself; the main thread opens the issue.
+Never test it, never touch it, never file it yourself; the main thread reports it to the user.
 
 ## Flag
 

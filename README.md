@@ -33,7 +33,8 @@ question. Research lands as a note under `.cache/joe/deps/`, so `builderJoe` and
 `superjoe-code`, after the review agents, and it runs again after `builderJoe` cuts in
 `superjoe-ship`. The map, the reduce, and the one-line finding grammar are embedded in every
 agent file and in [skills/superjoe-code/SKILL.md](skills/superjoe-code/SKILL.md), so a run
-never reads outside the workspace.
+never reads outside the workspace. Findings are reported to the user, never filed: the crew
+writes no issues, PRs, comments, or other remote state.
 [skills/superjoe-code/CONTRACT.md](skills/superjoe-code/CONTRACT.md) keeps the canonical
 copy for maintainers.
 

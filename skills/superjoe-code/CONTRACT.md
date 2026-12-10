@@ -54,6 +54,10 @@ the reduce can prove every shard answered.
   `git push`, `git checkout`, `git reset`, `git clean`, `git stash`. Not in the workspace,
   and not in `/tmp` or a scratch directory.
 - Never delete a file to resolve a finding. A `yeet:` is an edit; a whole file is a question.
+- Never write to GitHub, a forge, or any issue tracker: no `gh issue create`, no `gh pr create`,
+  no comment, review, label, release, or `gh api` write. Read-only `gh` calls are allowed.
+  Every write is forbidden. Findings are reported to the user, never filed. A ticket is the
+  work reference, not a license to open another. Work in its scope is fixed here.
 - Never run a test, a linter, or a hook: `testJoe` owns them.
 - Never write outside the work reference, or, for `researchJoe`, outside its note folder.
 

@@ -124,6 +124,8 @@ you hand back the note and its row, never edits to code.
 
 Use these directly; pipe JSON through `jq` to trim noise.
 
+`gh` is read-only here: never create or edit an issue, PR, comment, review, label, or release.
+
 ### PyPI
 
 - `curl -s https://pypi.org/pypi/<pkg>/json | jq -r '.releases | keys[]'` — all published versions

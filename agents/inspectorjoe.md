@@ -128,7 +128,7 @@ One `side quest:` line per out-of-scope finding, nothing else:
 
 `side quest: <what>. <why>. [path:L<line>]`
 
-Never fix it, never route it, never file it yourself; the main thread opens the issue.
+Never fix it, never route it, never file it yourself; the main thread reports it to the user.
 
 ## Guidelines
 

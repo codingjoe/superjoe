@@ -136,7 +136,7 @@ One `side quest:` line per out-of-scope vulnerability, nothing else:
 
 `side quest: <vulnerability>. <why>. [path:L<line>]`
 
-Never exploit it, never route it, never fix it, never file it yourself; the main thread opens the issue.
+Never exploit it, never route it, never fix it, never file it yourself; the main thread reports it to the user.
 
 ## Output
 

@@ -61,7 +61,10 @@ Never, from the main thread either: no `rm`, `rm -rf`, `git rm`, `-delete`, or t
 not even in `/tmp` or a scratch directory. Removing a file is the user's call, asked for as
 `needs-confirm. op: <command>.` The one exception is `killJoe`, which may delete a test
 file that `builderJoe` created. No test, linter, or hook run outside `testJoe`. No write
-outside the work reference.
+outside the work reference. No write to GitHub or any tracker: no `gh issue create`,
+`gh pr create`, comment, review, label, release, or `gh api` write. Read-only `gh` calls
+are fine. Findings are reported to the user, never filed. Work in the ticket's scope is
+fixed here, not offloaded to another ticket.
 
 ## Tests
 
@@ -106,7 +109,7 @@ The code skill passes when the architecture gate is green.
 
 Architecture: no in-scope row at `8/10` or above on both `bet` and `cooked`, nothing exploitable in scope, every lane's rows closed.
 
-Only `8/10` or above on both `bet` and `cooked` blocks the gate. Everything else: the user approves it, or it is deferred. A failing gate sends the work back to its owner.
+Only `8/10` or above on both `bet` and `cooked` blocks the gate. Everything else: the user approves it, or it lands in the ledger and the final summary. A failing gate sends the work back to its owner.
 
 The testing and docs gate lives in `superjoe-ship`.
 
@@ -125,7 +128,7 @@ Every agent reports a finding once, in the ledger. Route on the first line that 
 | `8/10` or above on both axes | any  | fix it, re-map that lane                         |
 | `bet` `>= 8`, `cooked` `< 8` | any  | fix if small, otherwise `side quest:`            |
 | `bet` `< 8`                  | any  | ask the user; never fix, never gate              |
-| out of scope (`side quest:`) | any  | file a GitHub issue, change nothing              |
+| out of scope (`side quest:`) | any  | report it to the user, change nothing            |
 
 The lane picks the owner, one table for both skills: the lanes above. The
 `doc` and `test` lanes belong to `superjoe-ship`. The code skill may tag them, but it does
@@ -137,7 +140,7 @@ highest lane keeps it.
 Deferred, never fixed:
 
 1. The reviewer emits one `side quest: <what>. <why>. [path:L<line>]` line.
-1. The main thread writes one `deferred` row and files one `gh issue create`, quoting the line, the repo, and the work reference.
+1. The main thread writes one `deferred` row and reports it to the user in the final summary, quoting the line and the work reference. Never file an issue, comment, or PR.
 1. No other agent touches it, or any out-of-scope code it notices.
 
 `joe-audit` is exempt: its repo-wide list is the deliverable.
@@ -229,7 +232,7 @@ sequenceDiagram
         Main->>B: fix
         Main->>Main: re-map those shards
     else below, or out of scope
-        Main->>U: ask, or file an issue
+        Main->>U: ask, or report side quests
     end
     Main->>K: final sweep
     Main->>U: stop for human review

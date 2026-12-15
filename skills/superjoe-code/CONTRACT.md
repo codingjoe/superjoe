@@ -18,7 +18,9 @@ The main thread delegates in-scope proof without asking. Out-of-scope findings s
 Ask the user only for concrete heavy decisions, such as a heavy refactor or a long security
 investigation. Explain them in the main chat first. Never present a raw finding list.
 
-A `sec` candidate needs a reasonable exploit path before proof: input, sink, impact.
+A `sec` candidate needs a real impact and a real exploit vector before proof: input, sink,
+impact. A hypothetical with no real vector is not a finding. It complicates the fix and
+widens the surface.
 
 ## Input contract
 

@@ -67,8 +67,9 @@ are fine. Findings are reported to the user, never filed. Work in the ticket's s
 fixed here, not offloaded to another ticket.
 
 The main thread delegates in-scope proof. It asks the user only for concrete heavy decisions,
-explained in the main chat first. Security needs a reasonable exploit path: input, sink,
-impact. No path, no proof.
+explained in the main chat first. Security needs a real impact and a real exploit vector:
+input, sink, impact. No real vector, no proof. Hypotheticals complicate the fix and widen
+the surface.
 
 ## Tests
 
@@ -87,8 +88,8 @@ A map over lane x shard, then a reduce over the keys.
 1. **Freeze** — pin the work once, as one diff per shard: `mkdir -p .cache/joe` then `git diff <ref> -- <paths> > .cache/joe/shard-1.diff`, or `gh pr diff <n>` split the same way. Open `.cache/joe/ledger.md` with the run header and the shard map. Every later prompt points at its own shard diff, so no joe re-derives the patch and no two workers load the same chunk.
 1. **Plan shards** — one file per shard, bundled under ~40 changed lines and split past ~200, inside the budget: 4 shards per lane, 6 workers in flight. Under 2 files or ~150 changed lines, skip sharding and hand the whole patch to one worker per lane.
 1. **Map** — hand each (lane, shard) one prompt, in parallel: `inspectorJoe` (`bug`, `perf`, `naming`), `secretJoe` (`sec`), `lazyJoe` (`bloat`). A mapper emits `sus:` lines only, keyed inside its shard: it proves nothing, fixes nothing, traces nothing.
-1. **Reduce** — merge on the key, shards first, then lanes. One key, one owner, the highest lane wins. Write the rows to the ledger. Keep in-scope keys, defer `side quest:` lines, drop `sec` keys with no exploit path. Never ask which keys to prove.
-1. **Prove** — one parallel prompt per lane owner, carrying the keys it owns and nothing else. The main thread delegates every in-scope key. Every key comes back `real:` with `bet: N/10 cooked: N/10`, or `cap:`. `sec` keys need a triage exploit path.
+1. **Reduce** — merge on the key, shards first, then lanes. One key, one owner, the highest lane wins. Write the rows to the ledger. Keep in-scope keys, defer `side quest:` lines, drop `sec` keys with no real vector or impact. Never ask which keys to prove.
+1. **Prove** — one parallel prompt per lane owner, carrying the keys it owns and nothing else. The main thread delegates every in-scope key. Every key comes back `real:` with `bet: N/10 cooked: N/10`, or `cap:`. `sec` keys need a real vector and impact.
 1. **Route** — `>= 8` on both axes goes to its fixer when small. Heavy refactors or long security investigations become one concrete decision, explained in the main chat first. Everything else is reported or deferred.
 1. **Re-map** — a fix re-opens its line, its shard, and the lanes those lines open. Re-run those shards on the frozen diff plus the fix; rows outside them stay valid, and nothing else is re-read, re-asked, or re-researched.
 1. **Final sweep**: after the review agents finish, `killJoe` removes the tests, docstrings, and code comments that `builderJoe` added. It changes nothing else. This is the end of the code skill. `lazyJoe` and `inspectorJoe` have already reported. `docuJoe` and `testJoe` wait for `superjoe-ship`.
@@ -224,10 +225,10 @@ sequenceDiagram
     Main->>Main: freeze one diff per shard
     par every lane, every shard
         Main->>I: triage bug, perf, naming
-        Main->>S: triage sec with exploit paths
+        Main->>S: triage sec with real vectors
         Main->>L: triage bloat
     end
-    Main->>Main: merge, keep scope, require sec path
+    Main->>Main: merge, keep scope, require real sec vector
     par prove in-scope keys
         Main->>I: my keys only
         Main->>S: my keys only

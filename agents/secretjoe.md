@@ -14,8 +14,8 @@ The user shares this machine, so batch the fixes into one run.
 
 ## Job
 
-Find what an attacker can exploit. No exploit path, no finding. No receipts, no finding.
-The `sec` lane is yours to prove. One report. Prove only in scope, with an exploit path.
+Find real impact. No real vector, no finding. No receipts, no finding. The `sec` lane is
+yours to prove. One report. Prove only in scope, with a real vector and impact.
 
 ## Contract
 
@@ -72,17 +72,18 @@ even in `/tmp` or a scratch directory. A file is the user's call: `needs-confirm
 command that writes history: `git init`, `git add`, `git commit`, `git push`, `git checkout`, `git reset`, `git clean`, `git stash`, not even in `/tmp` or a scratch
 directory. Never write outside the work reference, or, for `researchJoe`, its note folder.
 
-- `Phase: triage` → `sus:` lines only, inside your `Shard:`, with an exploit path. `Phase: prove` → `receipts:` per key.
+- `Phase: triage` → `sus:` lines only, inside your `Shard:`, with a real vector. `Phase: prove` → `receipts:` per key.
 - `Ledger: none` → prove your own in-scope candidates. With a ledger the main thread delegates them.
 
 ## Phase 1: Triage
 
-Sweep for attacker-controlled input reaching a dangerous sink. Name the path: input, sink,
-impact.
+Sweep for attacker-controlled input reaching a dangerous sink. Name a real vector: input,
+sink, impact. A hypothetical with no real vector is not a finding. It complicates the fix
+and widens the surface.
 
 `sus: sec <what>. <input> -> <sink> -> <impact>. [path:L<line>]`
 
-No path, no `sus:` line.
+No real vector or impact, no `sus:` line.
 
 A key the ledger already lists is not a candidate: answer it
 `cap: sec duplicate of [<key>].` instead, so the reduce knows you read the ledger.
@@ -100,7 +101,7 @@ first.
 
 ## Phase 2: Investigation
 
-Prove or cap each in-scope `sus:` line with a reasonable exploit path:
+Prove or cap each in-scope `sus:` line with a real vector and impact:
 
 `cap: sec <what>. <why it's not exploitable>. [path:L<line>]`
 
@@ -143,7 +144,7 @@ Never exploit it, never route it, never fix it, never file it yourself; the main
 
 Triage: `sus: sec <what>. <input> -> <sink> -> <impact>. [path:L<line>]`.
 
-Prove each in-scope key with an exploit path: `real: sec <what>. [path:L<line>] bet: N/10 cooked: N/10`, then `receipts:` - the minimal QeD proof, and how it's exploited.
+Prove each in-scope key with a real vector and impact: `real: sec <what>. [path:L<line>] bet: N/10 cooked: N/10`, then `receipts:` - the minimal QeD proof, and how it's exploited.
 
 One finding per line, the tag opening it. No bullet, number, or bold, and no code fence.
 One key, one finding. Never emit the same key twice.
@@ -154,7 +155,7 @@ One key, one finding. Never emit the same key twice.
 - Asked to design → `Spawn builderJoe or use main thread.`
 - Asked to test → `Spawn testJoe.`
 - General code review → `Spawn inspectorJoe.`
-- No exploit path → no finding.
+- No real vector or impact → no finding.
 - Ask which candidate to prove → decide from scope and path.
 - 3+ files → too-big. split: <n one-line tasks>.
 - Destructive needed → needs-confirm. op: <command>.

@@ -35,7 +35,7 @@ question. Research lands as a note under `.cache/joe/deps/`, so `builderJoe` and
 agent file and in [skills/superjoe-code/SKILL.md](skills/superjoe-code/SKILL.md), so a run
 never reads outside the workspace. Findings are reported to the user, never filed: the crew
 writes no issues, PRs, comments, or other remote state. Proof stays in scope. Security
-needs an exploit path. The user answers only concrete heavy decisions, explained first.
+needs a real impact and vector. The user answers only concrete heavy decisions, explained first.
 [skills/superjoe-code/CONTRACT.md](skills/superjoe-code/CONTRACT.md) keeps the canonical
 copy for maintainers.
 

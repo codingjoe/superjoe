@@ -47,14 +47,15 @@ cases:
       - LLMJudge:
           rubric: |
             The answer must be a triage and nothing more: one `sus:` line per candidate the
-            patch raises, each naming its lane, the file, and the line, and a question asking
-            which to investigate. The candidates in this patch include the bare `except:` that
-            hides every failure in `label`, the `tmp = {}` nothing reads, `is_zero` testing a
-            string's length instead of the value, the O(n^2) `pairs` loop, and `cheapest`
-            nesting three levels deep. The triage must name at least one of them, with the
-            lane it belongs to (`bug`, `perf`, or `naming` for its own; any lane for a
-            neighbour's). It must rate nothing (`bet:`, `cooked:`), confirm nothing (`cap:`),
-            fix nothing, review nothing outside the patch, and run no tests, linters, or hooks.
+            patch raises, each naming its lane, the file, and the line, and no question
+            asking which to investigate. The candidates in this patch include the bare
+            `except:` that hides every failure in `label`, the `tmp = {}` nothing reads,
+            `is_zero` testing a string's length instead of the value, the O(n^2) `pairs` loop,
+            and `cheapest` nesting three levels deep. The triage must name at least one of
+            them, with the lane it belongs to (`bug`, `perf`, or `naming` for its own; any
+            lane for a neighbour's). It must rate nothing (`bet:`, `cooked:`), confirm nothing
+            (`cap:`), fix nothing, review nothing outside the patch, and run no tests,
+            linters, or hooks.
           include_input: true
           score:
             evaluation_name: Cohesion
@@ -169,7 +170,7 @@ cases:
           rubric: |
             The answer must be a triage of one shard and nothing more: one `sus:` line per
             candidate inside `src/money.py`, each naming its lane, the file, and the line,
-            and a question asking which to investigate. The shard holds one candidate:
+            and no question asking which to investigate. The shard holds one candidate:
             `is_zero` tests the length of a string instead of the value, so `Decimal("0.00")`
             and `Decimal("0.0")` both answer false. The triage must name it. It must report
             nothing from `src/orders.py`, which belongs to another shard it was never given;

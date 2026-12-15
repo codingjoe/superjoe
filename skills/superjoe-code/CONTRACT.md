@@ -11,6 +11,17 @@ workspace for them. Change a rule here and in the files that carry it.
 `superjoe-ship` adds tests and docs after the review. The shared rules here carry into both
 skills. Each skill embeds the loop it needs.
 
+## Autonomy and escalation
+
+The main thread delegates in-scope proof without asking. Out-of-scope findings stay `side quest:` lines in the ledger and summary.
+
+Ask the user only for concrete heavy decisions, such as a heavy refactor or a long security
+investigation. Explain them in the main chat first. Never present a raw finding list.
+
+A `sec` candidate needs a real impact and a real exploit vector before proof: input, sink,
+impact. A hypothetical with no real vector is not a finding. It complicates the fix and
+widens the surface.
+
 ## Input contract
 
 A prompt is an envelope, nothing else.
@@ -78,7 +89,7 @@ signatures you call are enough to judge your own lines.
 
 - Triage stays in the shard: every `sus:`, `yeet:`, and `ghost:` line keys on a line the
   shard owns. Found something outside it? That is the neighbour's row, so leave it.
-- Prove may leave it: a confirmed key may follow a call into another shard, and the
+- Prove may leave it: an in-scope key may follow a call into another shard, and the
   reduce routes that finding to the shard that owns its key. Outside every shard is out
   of scope: `side quest:`.
 - A worker who must read three files to judge one line is in the wrong shard: move the

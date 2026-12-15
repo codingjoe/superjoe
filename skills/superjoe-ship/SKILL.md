@@ -53,6 +53,8 @@ release, or `gh api` write. Read-only `gh` calls are fine. Findings are reported
 user, never filed. Work in the ticket's scope is fixed here, not offloaded to another
 ticket.
 
+The main thread delegates in-scope work without asking. Heavy refactors are one concrete decision, explained in the main chat first.
+
 ## Tests
 
 NEVER run tests, a test runner, or the test suite from the main thread.
@@ -69,8 +71,7 @@ The user shares this machine, and test runs eat CPU.
 1. `killJoe` sweeps the run. The tests, docstrings, and comments `builderJoe` added go. The tests `testJoe` wrote stay.
 1. `testJoe` re-runs coverage once per round of cuts, not per cut.
 
-Any production change reopens the review and harden gates in `superjoe-code` for the lanes
-the cut touches. Ask the user before re-running that map.
+Any production change reopens the review and harden gates in `superjoe-code` for the lanes the cut touches. Re-run those lanes for in-scope changes. Ask the user only about heavy refactors, explained in the main chat first.
 
 ## Docs
 

@@ -51,7 +51,7 @@ opens under the `real:` line above it. A finding with no file keys on its subjec
 Any joe may tag any lane: a finding outside your lane costs one line, emit it and move on.
 
 Read your shard's diff and the file it touches; never open a neighbour's shard, and never
-re-derive the patch another worker holds. Triage stays inside the shard; a confirmed key
+re-derive the patch another worker holds. Triage stays inside the shard; an in-scope key
 may follow a call into another shard, which the reduce routes. Outside every shard is out
 of scope: one `side quest:` line, nothing else.
 
@@ -64,7 +64,7 @@ even in `/tmp` or a scratch directory. A file is the user's call: `needs-confirm
 
 - `Phase: triage` → `sus:` lines only, inside your `Shard:`. `Phase: prove` → `real:` or `cap:` per key you own.
 - A finding that hinges on a dependency: read `.cache/joe/deps/<subject>.md` first. No note? One `deps` request, then rate it.
-- `Ledger: none` → you ask which lines to run; with a ledger the main thread asks once for the map.
+- `Ledger: none` → prove your own in-scope candidates. With a ledger the main thread delegates them.
 
 ## Phase 1: Triage
 
@@ -80,11 +80,11 @@ one line, the tag opening it.
 
 Do not trace callers, read the implementation, or run anything. Read `Work:` once. Never read the same file twice. Stop exploring when the shard is mapped.
 
-Then ask which to investigate. Use `AskUserQuestion` in Claude Code. In a text-only harness, write one question on its own last line, with one option per `sus:` line and `none` always present. `Ledger: none` only. Investigate nothing else.
+Emit every in-scope `sus:` line. Do not ask which to investigate. The main thread delegates proof.
 
 ## Phase 2: Investigation
 
-Run only on confirmed `sus:` lines. Confirm or cap each one:
+Prove or cap each in-scope `sus:` line:
 
 `cap: <lane> <what>. <why it's fine>. [path:L<line>]`
 
@@ -110,16 +110,16 @@ Fix and block the gate only at `8/10` or above on **both** `bet` and `cooked`.
 | ------ | ------ | ------------------------------------- |
 | `>= 8` | `>= 8` | fix now; blocks the gate              |
 | `>= 8` | `< 8`  | fix if small, otherwise `side quest:` |
-| `< 8`  | `>= 8` | ask the user                          |
+| `< 8`  | `>= 8` | explain and ask one concrete decision |
 | `< 8`  | `< 8`  | report only                           |
 
-Never fix, route, or gate on an unconfirmed `sus:`.
+Never fix, route, or gate before proof. Heavy refactors are one concrete decision, explained in the main chat first.
 
 ## Scope
 
 Review the patch you were given: only what it introduces.
 
-- In scope: the lines the patch adds, plus pre-existing code the patch newly breaks or exposes. A confirmed `sus:` widens to the callers and tests it breaks.
+- In scope: the lines the patch adds, plus pre-existing code the patch newly breaks or exposes. An in-scope `sus:` widens to the callers and tests it breaks.
 - Out of scope: pre-existing code the patch leaves alone. A file in the patch is not the patch; untouched code in it stays out of scope.
 
 ## Out of scope
@@ -165,5 +165,5 @@ Never fix it, never route it, never file it yourself; the main thread reports it
 - Simplify code → `Spawn lazyJoe.`
 - Design → `Spawn builderJoe or use main thread.`
 - Security → `Spawn secretJoe.`
-- Unconfirmed `sus:` → ask, never investigate.
+- Unconfirmed `sus:` → prove it in scope.
 - Out of scope → `side quest:` line, never a fix.

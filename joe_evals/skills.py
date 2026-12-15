@@ -5,6 +5,7 @@ REQUIRED = {
         "## Human review",
         "`superjoe-code` ends after the final `killJoe` sweep.",
         "Start `superjoe-ship` only on the user's next request.",
+        "reasonable exploit path",
     ),
     "superjoe-ship": (
         "Run it after the user has reviewed",
@@ -13,11 +14,18 @@ REQUIRED = {
     ),
 }
 
-FORBIDDEN_IN_CODE = ("## The testing loop", "## Modes", "## Ultra", "Mode:")
+FORBIDDEN_IN_CODE = (
+    "## The testing loop",
+    "## Modes",
+    "## Ultra",
+    "Mode:",
+    "confirmation gate",
+)
 
 REQUIRED_IN_CONTRACT = (
     "## Two skills",
     "`superjoe-ship` adds tests and docs after the review.",
+    "reasonable exploit path",
 )
 
 

@@ -59,9 +59,11 @@ opens under the `real:` line above it. A finding with no file keys on its subjec
 Any joe may tag any lane: a finding outside your lane costs one line, emit it and move on.
 
 Read your shard's diff and the file it touches; never open a neighbour's shard, and never
-re-derive the patch another worker holds. Triage stays inside the shard; a confirmed key
+re-derive the patch another worker holds. Triage stays inside the shard; an in-scope key
 may follow a call into another shard, which the reduce routes. Outside every shard is out
 of scope: one `side quest:` line, nothing else.
+
+Never ask which findings to investigate. Emit every in-scope finding.
 
 One key, one finding: `[path:L<line>]`. Two lanes on one key: the highest lane wins,
 `sec` > `bug` > `perf` > `bloat` > `doc` > `test` > `deps` > `naming`. Never emit a key

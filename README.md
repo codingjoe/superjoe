@@ -34,7 +34,8 @@ question. Research lands as a note under `.cache/joe/deps/`, so `builderJoe` and
 `superjoe-ship`. The map, the reduce, and the one-line finding grammar are embedded in every
 agent file and in [skills/superjoe-code/SKILL.md](skills/superjoe-code/SKILL.md), so a run
 never reads outside the workspace. Findings are reported to the user, never filed: the crew
-writes no issues, PRs, comments, or other remote state.
+writes no issues, PRs, comments, or other remote state. Proof stays in scope. Security
+needs an exploit path. The user answers only concrete heavy decisions, explained first.
 [skills/superjoe-code/CONTRACT.md](skills/superjoe-code/CONTRACT.md) keeps the canonical
 copy for maintainers.
 

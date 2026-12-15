@@ -66,6 +66,10 @@ outside the work reference. No write to GitHub or any tracker: no `gh issue crea
 are fine. Findings are reported to the user, never filed. Work in the ticket's scope is
 fixed here, not offloaded to another ticket.
 
+The main thread delegates in-scope proof. It asks the user only for concrete heavy decisions,
+explained in the main chat first. Security needs a reasonable exploit path: input, sink,
+impact. No path, no proof.
+
 ## Tests
 
 NEVER run tests, a test runner, or the test suite from the main thread.
@@ -83,25 +87,27 @@ A map over lane x shard, then a reduce over the keys.
 1. **Freeze** — pin the work once, as one diff per shard: `mkdir -p .cache/joe` then `git diff <ref> -- <paths> > .cache/joe/shard-1.diff`, or `gh pr diff <n>` split the same way. Open `.cache/joe/ledger.md` with the run header and the shard map. Every later prompt points at its own shard diff, so no joe re-derives the patch and no two workers load the same chunk.
 1. **Plan shards** — one file per shard, bundled under ~40 changed lines and split past ~200, inside the budget: 4 shards per lane, 6 workers in flight. Under 2 files or ~150 changed lines, skip sharding and hand the whole patch to one worker per lane.
 1. **Map** — hand each (lane, shard) one prompt, in parallel: `inspectorJoe` (`bug`, `perf`, `naming`), `secretJoe` (`sec`), `lazyJoe` (`bloat`). A mapper emits `sus:` lines only, keyed inside its shard: it proves nothing, fixes nothing, traces nothing.
-1. **Reduce** — merge on the key, shards first, then lanes. One key, one owner, the highest lane wins. Write the rows to the ledger, then ask the user once for the whole map with `AskUserQuestion`: one option per merged key, `none` always present.
-1. **Prove** — one parallel prompt per lane owner, carrying the keys it owns and nothing else. Every key comes back `real:` with `bet: N/10 cooked: N/10`, or `cap:`.
-1. **Route** — `>= 8` on both axes goes to its fixer. Everything else is reported, asked, or deferred.
+1. **Reduce** — merge on the key, shards first, then lanes. One key, one owner, the highest lane wins. Write the rows to the ledger. Keep in-scope keys, defer `side quest:` lines, drop `sec` keys with no exploit path. Never ask which keys to prove.
+1. **Prove** — one parallel prompt per lane owner, carrying the keys it owns and nothing else. The main thread delegates every in-scope key. Every key comes back `real:` with `bet: N/10 cooked: N/10`, or `cap:`. `sec` keys need a triage exploit path.
+1. **Route** — `>= 8` on both axes goes to its fixer when small. Heavy refactors or long security investigations become one concrete decision, explained in the main chat first. Everything else is reported or deferred.
 1. **Re-map** — a fix re-opens its line, its shard, and the lanes those lines open. Re-run those shards on the frozen diff plus the fix; rows outside them stay valid, and nothing else is re-read, re-asked, or re-researched.
 1. **Final sweep**: after the review agents finish, `killJoe` removes the tests, docstrings, and code comments that `builderJoe` added. It changes nothing else. This is the end of the code skill. `lazyJoe` and `inspectorJoe` have already reported. `docuJoe` and `testJoe` wait for `superjoe-ship`.
 
-## The confirmation gate
+## The routing gate
 
-The mappers triage without proving, and the user sits between the map and the prove: one
-confirmation covers the whole patch, and nothing runs unconfirmed.
+The main thread delegates every in-scope key. No user confirmation is needed. Ask the user
+only for concrete heavy decisions, explained in the main chat first. Never present a raw
+finding list.
 
 | bet    | cooked | Action                                |
 | ------ | ------ | ------------------------------------- |
 | `>= 8` | `>= 8` | fix now; blocks the gate              |
 | `>= 8` | `< 8`  | fix if small, otherwise `side quest:` |
-| `< 8`  | `>= 8` | ask the user                          |
+| `< 8`  | `>= 8` | one concrete decision                 |
 | `< 8`  | `< 8`  | report only                           |
 
-A joe prompted alone, `Ledger: none`, asks for itself.
+A joe prompted alone, `Ledger: none`, routes its own in-scope keys the same way. Heavy
+refactors are one concrete decision, even at `>= 8`.
 
 ## Exit gate
 
@@ -109,7 +115,7 @@ The code skill passes when the architecture gate is green.
 
 Architecture: no in-scope row at `8/10` or above on both `bet` and `cooked`, nothing exploitable in scope, every lane's rows closed.
 
-Only `8/10` or above on both `bet` and `cooked` blocks the gate. Everything else: the user approves it, or it lands in the ledger and the final summary. A failing gate sends the work back to its owner.
+Only `8/10` or above on both `bet` and `cooked` blocks the gate. Everything else lands in the ledger and final summary. A failing gate sends the work back to its owner.
 
 The testing and docs gate lives in `superjoe-ship`.
 
@@ -121,14 +127,14 @@ The testing and docs gate lives in `superjoe-ship`.
 
 Every agent reports a finding once, in the ledger. Route on the first line that matches:
 
-| Finding                      | Lane | Route                                            |
-| ---------------------------- | ---- | ------------------------------------------------ |
-| `sus:`                       | any  | map only; the user confirms before anything runs |
-| capped `sus:` (`cap:`)       | any  | route nothing                                    |
-| `8/10` or above on both axes | any  | fix it, re-map that lane                         |
-| `bet` `>= 8`, `cooked` `< 8` | any  | fix if small, otherwise `side quest:`            |
-| `bet` `< 8`                  | any  | ask the user; never fix, never gate              |
-| out of scope (`side quest:`) | any  | report it to the user, change nothing            |
+| Finding                      | Lane | Route                                           |
+| ---------------------------- | ---- | ----------------------------------------------- |
+| `sus:`                       | any  | map only. Main thread delegates in-scope proof  |
+| capped `sus:` (`cap:`)       | any  | route nothing                                   |
+| `8/10` or above on both axes | any  | fix it, re-map that lane                        |
+| `bet` `>= 8`, `cooked` `< 8` | any  | fix if small, otherwise `side quest:`           |
+| `bet` `< 8`                  | any  | report it. Ask only on `cooked` `>= 8`          |
+| out of scope (`side quest:`) | any  | defer and report it to the user, change nothing |
 
 The lane picks the owner, one table for both skills: the lanes above. The
 `doc` and `test` lanes belong to `superjoe-ship`. The code skill may tag them, but it does
@@ -178,7 +184,7 @@ Ledger: .cache/joe/ledger.md
 User said: <explicit instruction, verbatim>
 ```
 
-For a bug, swap `Goal:` for `Steps:` with the QED repro. On the way back to a confirmed
+For a bug, swap `Goal:` for `Steps:` with the QED repro. On the way back to an in-scope
 key, `Phase: prove`.
 
 ## Agents
@@ -218,12 +224,11 @@ sequenceDiagram
     Main->>Main: freeze one diff per shard
     par every lane, every shard
         Main->>I: triage bug, perf, naming
-        Main->>S: triage sec
+        Main->>S: triage sec with exploit paths
         Main->>L: triage bloat
     end
-    Main->>U: one question, every merged key
-    U->>Main: confirm
-    par prove
+    Main->>Main: merge, keep scope, require sec path
+    par prove in-scope keys
         Main->>I: my keys only
         Main->>S: my keys only
     end
@@ -232,7 +237,11 @@ sequenceDiagram
         Main->>B: fix
         Main->>Main: re-map those shards
     else below, or out of scope
-        Main->>U: ask, or report side quests
+        Main->>Main: report or defer
+    end
+    opt heavy refactor or long security
+        Main->>U: explain one decision
+        U->>Main: decide
     end
     Main->>K: final sweep
     Main->>U: stop for human review

@@ -90,7 +90,7 @@ A map over lane x shard, then a reduce over the keys.
 1. **Map** — hand each (lane, shard) one prompt, in parallel: `inspectorJoe` (`bug`, `perf`, `naming`), `secretJoe` (`sec`), `lazyJoe` (`bloat`). A mapper emits `sus:` lines only, keyed inside its shard: it proves nothing, fixes nothing, traces nothing.
 1. **Reduce** — merge on the key, shards first, then lanes. One key, one owner, the highest lane wins. Write the rows to the ledger. Keep in-scope keys, defer `side quest:` lines, drop `sec` keys with no real vector or impact. Never ask which keys to prove.
 1. **Prove** — one parallel prompt per lane owner, carrying the keys it owns and nothing else. The main thread delegates every in-scope key. Every key comes back `real:` with `bet: N/10 cooked: N/10`, or `cap:`. `sec` keys need a real vector and impact.
-1. **Route** — `>= 8` on both axes goes to its fixer when small. Heavy refactors or long security investigations become one concrete decision, explained in the main chat first. Everything else is reported or deferred.
+1. **Route**: `>= 8` on both axes goes to its fixer when small. Large code changes or long security investigations become one concrete decision. Explain them in the main chat first. The main thread reports or defers all other work.
 1. **Re-map** — a fix re-opens its line, its shard, and the lanes those lines open. Re-run those shards on the frozen diff plus the fix; rows outside them stay valid, and nothing else is re-read, re-asked, or re-researched.
 1. **Final sweep**: after the review agents finish, `killJoe` removes the tests, docstrings, and code comments that `builderJoe` added. It changes nothing else. This is the end of the code skill. `lazyJoe` and `inspectorJoe` have already reported. `docuJoe` and `testJoe` wait for `superjoe-ship`.
 
@@ -107,8 +107,8 @@ finding list.
 | `< 8`  | `>= 8` | one concrete decision                 |
 | `< 8`  | `< 8`  | report only                           |
 
-A joe prompted alone, `Ledger: none`, routes its own in-scope keys the same way. Heavy
-refactors are one concrete decision, even at `>= 8`.
+A joe prompted alone, `Ledger: none`, routes its own in-scope keys the same way. Large
+code changes are one concrete decision, even at `>= 8`.
 
 ## Exit gate
 
@@ -116,7 +116,7 @@ The code skill passes when the architecture gate is green.
 
 Architecture: no in-scope row at `8/10` or above on both `bet` and `cooked`, nothing exploitable in scope, every lane's rows closed.
 
-Only `8/10` or above on both `bet` and `cooked` blocks the gate. Everything else lands in the ledger and final summary. A failing gate sends the work back to its owner.
+Only `8/10` or above on both `bet` and `cooked` blocks the gate. All other work lands in the ledger and final summary. A failing gate sends the work back to its owner.
 
 The testing and docs gate lives in `superjoe-ship`.
 
@@ -174,7 +174,7 @@ For `killJoe`, `Phase: report`, and `Work:` is the diff `builderJoe` just wrote,
 
 For `superjoe-ship`, start a new run after the user reviews. Pass the reviewed branch or diff as `Work:`. Do not reuse the code ledger.
 
-No task lists, no step-by-step, no restating the output contract: it lives in the agent's own file. The work reference bounds the scope, and anything outside it gets a `side quest:` line.
+No task lists, no step-by-step, no restating the output contract: it lives in the agent's own file. The work reference bounds the scope, and work outside it gets a `side quest:` line.
 
 ```text
 Work: .cache/joe/shard-1.diff
@@ -206,9 +206,9 @@ Tests, coverage, and docs live in `superjoe-ship`.
 
 Rule: main thread loops; each agent does one step. Spawn `researchJoe` from any step when a dependency or fact needs checking; it never edits code, but it does write the reference note under `.cache/joe/deps/`, so the next lane reads a note instead of re-running the lookup.
 
-One agent, many shards: the same joe runs once per chunk, so a 12-file patch maps as 12 small contexts instead of four whole-patch loads.
+One agent across shards: the same joe runs once per chunk, so a 12-file patch maps as 12 small contexts instead of four whole-patch loads.
 
-One research, many readers: pass `Note: .cache/joe/deps/<subject>.md` to `researchJoe`, and `builderJoe` and `inspectorJoe` read that note instead of re-asking. `Note: none` only where the workspace is read-only.
+One research note serves all readers: pass `Note: .cache/joe/deps/<subject>.md` to `researchJoe`, and `builderJoe` and `inspectorJoe` read that note instead of re-asking. `Note: none` only where the workspace is read-only.
 
 ## Flow
 
@@ -240,7 +240,7 @@ sequenceDiagram
     else below, or out of scope
         Main->>Main: report or defer
     end
-    opt heavy refactor or long security
+    opt large code change or long security
         Main->>U: explain one decision
         U->>Main: decide
     end

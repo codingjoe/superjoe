@@ -19,20 +19,6 @@ jobs:
       - uses: codingjoe/word-weasel@v1.3.0
         with:
           text: ${{ github.event.pull_request.title }}
-          ignore: |
-            adequate
-            anything
-            appropriate
-            awesome
-            clean
-            correct
-            everything
-            few
-            genuinely
-            many
-            refactor
-            simplify
-            something
   pr-body:
     name: "PR Body"
     runs-on: ubuntu-latest
@@ -42,20 +28,6 @@ jobs:
       - uses: codingjoe/word-weasel@v1.3.0
         with:
           text: ${{ github.event.pull_request.body }}
-          ignore: |
-            adequate
-            anything
-            appropriate
-            awesome
-            clean
-            correct
-            everything
-            few
-            genuinely
-            many
-            refactor
-            simplify
-            something
   docs:
     name: "Docs"
     runs-on: ubuntu-latest
@@ -71,16 +43,5 @@ jobs:
         with:
           text: ${{ steps.docs.outputs.docs }}
           ignore: |
-            adequate
-            anything
-            appropriate
-            awesome
             clean
-            correct
-            everything
-            few
-            genuinely
-            many
-            refactor
-            simplify
-            something
+            awesome

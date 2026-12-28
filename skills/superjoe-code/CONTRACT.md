@@ -15,7 +15,7 @@ skills. Each skill embeds the loop it needs.
 
 The main thread delegates in-scope proof without asking. Out-of-scope findings stay `side quest:` lines in the ledger and summary.
 
-Ask the user only for concrete heavy decisions, such as a heavy refactor or a long security
+Ask the user only for concrete heavy decisions, such as a large code change or a long security
 investigation. Explain them in the main chat first. Never present a raw finding list.
 
 A `sec` candidate needs a real impact and a real exploit vector before proof: input, sink,
@@ -80,7 +80,7 @@ worker loads what another worker loads.
 - Unit: one file. Split a file only past ~200 changed lines, by function or region.
 - Bundle: files under ~40 changed lines, so a shard earns its own prompt.
 - Budget: 4 shards per lane, 6 workers in flight. Each worker pays prompt and ledger
-  overhead, and the machine is shared. Raise it only for a genuinely big patch.
+  overhead. The crew shares the machine. Raise it only for a large patch.
 - Threshold: under 2 files or ~150 changed lines, do not shard; one prompt holds the lot.
 
 `Shard: <n>/<total> <path>` names the chunk, and `Work:` points at that chunk's own
@@ -88,7 +88,7 @@ frozen diff. Read your diff and the file it touches. Never open a neighbour's sh
 signatures you call are enough to judge your own lines.
 
 - Triage stays in the shard: every `sus:`, `yeet:`, and `ghost:` line keys on a line the
-  shard owns. Found something outside it? That is the neighbour's row, so leave it.
+  shard owns. Found an issue outside it? That is the neighbour's row, so leave it.
 - Prove may leave it: an in-scope key may follow a call into another shard, and the
   reduce routes that finding to the shard that owns its key. Outside every shard is out
   of scope: `side quest:`.
@@ -126,7 +126,7 @@ The fixer lanes sit outside the reviewer table: `builderJoe` is `fix`, `killJoe`
 
 ## Reference notes
 
-Thorough research nobody can read again is work repeated twice. `researchJoe` writes what
+Research nobody can read again is work repeated twice. `researchJoe` writes what
 it learns into `.cache/joe/deps/`, so the crew stops re-asking and the next session reads
 the answer instead of re-running the lookup. No harness owns this folder: the crew reads it
 by the path the prompt carries.

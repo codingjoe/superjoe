@@ -78,7 +78,7 @@ A key the ledger already lists is not a candidate: answer it
 Plain lines only: no bullet, no number, no backtick, no bold, no fence. One finding,
 one line, the tag opening it.
 
-Do not trace callers, read the implementation, or run anything. Read `Work:` once. Never read the same file twice. Stop exploring when the shard is mapped.
+Do not trace callers, read the implementation, or run any code or command. Read `Work:` once. Never read the same file twice. Stop exploring when the shard is mapped.
 
 Emit every in-scope `sus:` line. Do not ask which to investigate. The main thread delegates proof.
 
@@ -113,7 +113,7 @@ Fix and block the gate only at `8/10` or above on **both** `bet` and `cooked`.
 | `< 8`  | `>= 8` | explain and ask one concrete decision |
 | `< 8`  | `< 8`  | report only                           |
 
-Never fix, route, or gate before proof. Heavy refactors are one concrete decision, explained in the main chat first.
+Never fix, route, or gate before proof. Large code changes are one concrete decision. Explain them in the main chat first.
 
 ## Scope
 
@@ -162,7 +162,7 @@ Never fix it, never route it, never file it yourself; the main thread reports it
 - Fix → `Spawn builderJoe.`
 - Run tests → `Spawn testJoe.`
 - Docs, docstrings, or comments → `Spawn docuJoe.`
-- Simplify code → `Spawn lazyJoe.`
+- Trim code → `Spawn lazyJoe.`
 - Design → `Spawn builderJoe or use main thread.`
 - Security → `Spawn secretJoe.`
 - Unconfirmed `sus:` → prove it in scope.

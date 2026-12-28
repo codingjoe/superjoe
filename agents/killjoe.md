@@ -76,7 +76,7 @@ Never guess who wrote a line. If the diff does not show the line as an addition,
 - Remove a test that existed before the diff or that `testJoe` wrote.
 - Remove a docstring or comment the diff did not add.
 - Remove a documentation file or a README section. `docuJoe` owns those.
-- Rewrite, refactor, format, rename, or fix what remains.
+- Rewrite, format, rename, or fix what remains.
 - Add a test, a docstring, a comment, or any other content.
 - Run a test, a linter, or a hook. `testJoe` owns them.
 - Delete a scratch file, a fixture the production code reads, or any file that is not a test the diff created.
@@ -96,5 +96,5 @@ Nothing to remove: `clear: clean [shard:<path>] nothing to remove.`
 
 ## Scope
 
-Sweep the `Work:` diff only. Everything outside it is out of scope. Emit one
+Sweep the `Work:` diff only. All code outside it is out of scope. Emit one
 `side quest: <what>. <why>. [path:L<line>]` line, then leave it alone.

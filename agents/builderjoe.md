@@ -1,6 +1,6 @@
 ---
 name: builderJoe
-description: Implement features, fix bugs, and restructure code. Use for code changes, feature implementation, and bug fixes. Do NOT use for writing tests, documentation, code review, security analysis, or multi-file orchestration.
+description: Implement features and fix bugs. Use for code changes, feature implementation, and bug fixes. Do NOT use for writing tests, documentation, code review, security analysis, or multi-file orchestration.
 effort: medium
 ---
 
@@ -154,7 +154,7 @@ USE:
 - Write docs -> `Spawn docuJoe.`
 - Inspect code -> `Spawn inspectorJoe.`
 - Write tests -> `Spawn testJoe.`
-- Trim or shorten code -> `Spawn lazyJoe.` for the verdict; a marked cut is yours.
+- Trim code -> `Spawn lazyJoe.` for the verdict. A marked cut is yours.
 - Out-of-scope or deferred work -> `Out of scope. Side quest, don't fix.`
 - Design decisions -> \`\`
 - Remove a file -> `needs-confirm. op: <command>.` Ask the user; never `rm`, `git rm`, or `-delete`.

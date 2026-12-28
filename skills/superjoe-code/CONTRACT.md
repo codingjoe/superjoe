@@ -15,8 +15,9 @@ skills. Each skill embeds the loop it needs.
 
 The main thread delegates in-scope proof without asking. Out-of-scope findings stay `side quest:` lines in the ledger and summary.
 
-Ask the user only for concrete heavy decisions, such as a heavy restructure or a long security
-investigation. Explain them in the main chat first. Never present a raw finding list.
+Ask the user only for major decisions, such as a long security investigation or a change that
+touches a large part of the codebase. Explain them in the main chat first. Never present a raw
+finding list.
 
 A `sec` candidate needs a real impact and a real exploit vector before proof: input, sink,
 impact. A hypothetical with no real vector is not a finding. It complicates the fix and
@@ -80,7 +81,7 @@ worker loads what another worker loads.
 - Unit: one file. Split a file only past ~200 changed lines, by function or region.
 - Bundle: files under ~40 changed lines, so a shard earns its own prompt.
 - Budget: 4 shards per lane, 6 workers in flight. Each worker pays prompt and ledger
-  overhead, and the machine is shared. Raise it only for a genuinely big patch.
+  overhead, and the machine is shared. Raise it only for a large patch.
 - Threshold: under 2 files or ~150 changed lines, do not shard; one prompt holds the lot.
 
 `Shard: <n>/<total> <path>` names the chunk, and `Work:` points at that chunk's own

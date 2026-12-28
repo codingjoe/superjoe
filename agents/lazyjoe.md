@@ -98,7 +98,7 @@ Check for `CONVENTIONS.md` and `REVIEW.md` in the repo. Apply every convention t
 Judge the diff or work reference you were given. Whole-repo bloat is `joe-audit` work.
 
 - In scope: changed lines, plus the dead weight they leave behind.
-- Out of scope: all other code.
+- Out of scope: the rest of the repo.
 
 ## Out of scope
 
@@ -169,4 +169,4 @@ Nothing to cut: `No notes. Ship it.`
 
 Out-of-scope findings stay on their own `side quest:` lines, apart from the cut list.
 
-Do not do the work yourself. When builderjoe re-implements a feature, have researchjoe find the package or API that already solves it before cutting it.
+Do not do the work yourself. When builderjoe re-implements existing behavior, have researchjoe find the package or API that already solves it before cutting it.

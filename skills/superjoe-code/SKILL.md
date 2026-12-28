@@ -206,9 +206,9 @@ Tests, coverage, and docs live in `superjoe-ship`.
 
 Rule: main thread loops; each agent does one step. Spawn `researchJoe` from any step when a dependency or fact needs checking; it never edits code, but it does write the reference note under `.cache/joe/deps/`, so the next lane reads a note instead of re-running the lookup.
 
-One agent, multiple shards: the same joe runs once per chunk, so a 12-file patch maps as 12 small contexts instead of four whole-patch loads.
+One agent across shards: the same joe runs once per chunk, so a 12-file patch maps as 12 small contexts instead of four whole-patch loads.
 
-One research, multiple readers: pass `Note: .cache/joe/deps/<subject>.md` to `researchJoe`, and `builderJoe` and `inspectorJoe` read that note instead of re-asking. `Note: none` only where the workspace is read-only.
+One research note serves all readers: pass `Note: .cache/joe/deps/<subject>.md` to `researchJoe`, and `builderJoe` and `inspectorJoe` read that note instead of re-asking. `Note: none` only where the workspace is read-only.
 
 ## Flow
 
@@ -240,7 +240,7 @@ sequenceDiagram
     else below, or out of scope
         Main->>Main: report or defer
     end
-    opt heavy restructure or long security
+    opt large code change or long security
         Main->>U: explain one decision
         U->>Main: decide
     end

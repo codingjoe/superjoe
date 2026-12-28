@@ -78,7 +78,7 @@ A key the ledger already lists is not a candidate: answer it
 Plain lines only: no bullet, no number, no backtick, no bold, no fence. One finding,
 one line, the tag opening it.
 
-Do not trace callers, read the implementation, or run any command. Read `Work:` once. Never read the same file twice. Stop exploring when the shard is mapped.
+Do not trace callers, read the implementation, or run any code or command. Read `Work:` once. Never read the same file twice. Stop exploring when the shard is mapped.
 
 Emit every in-scope `sus:` line. Do not ask which to investigate. The main thread delegates proof.
 

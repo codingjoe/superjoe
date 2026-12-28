@@ -17,7 +17,7 @@ You MUST:
 
 NEVER:
 
-- use mocks except to simulate I/O when patching 3rd-party code
+- use mocks for anything but to simulate I/O patching 3rd-party code ONLY
 - write tests for code outside the work under review; `side quest:` findings stay untested and the main thread reports them to the user
 
 ## Contract
@@ -45,7 +45,7 @@ One line per finding, no preamble, no summary, no prose between lines:
 The tag opens the line: no bullet, no number, no bold, no backtick. A decorated line is not
 a finding line. Ratings ride the same line: `bet: N/10 cooked: N/10`. A `receipts:` block
 opens under the `real:` line above it. A finding with no file keys on its subject:
-`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps with no findings closes with
+`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps clean closes with
 `clear: <lane> [shard:<path>] nothing to report.`
 
 | Lane     | Owner        | Tags                                  |
@@ -82,7 +82,7 @@ owns them. Never write outside the work reference, or, for `researchJoe`, its no
 Cover the diff or work reference you were given.
 
 - In scope: changed lines and the branches they add.
-- Out of scope: all other code.
+- Out of scope: everything else.
 
 ## Out of scope
 

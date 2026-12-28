@@ -2,7 +2,7 @@
 name: joe-audit
 description: >-
   Whole-repo audit for over-engineering. Scans the entire codebase, not a
-  diff: a ranked list of what to delete, trim, or replace with
+  diff: a ranked list of what to delete, simplify, or replace with
   stdlib/native equivalents. Use when the user says "audit this codebase",
   "audit for over-engineering", "what can I delete from this repo", "find
   bloat", or "joe-audit". One-shot report, does not apply fixes.

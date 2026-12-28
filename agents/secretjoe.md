@@ -42,7 +42,7 @@ One line per finding, no preamble, no summary, no prose between lines:
 The tag opens the line: no bullet, no number, no bold, no backtick. A decorated line is not
 a finding line. Ratings ride the same line: `bet: N/10 cooked: N/10`. A `receipts:` block
 opens under the `real:` line above it. A finding with no file keys on its subject:
-`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps with no findings closes with
+`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps clean closes with
 `clear: <lane> [shard:<path>] nothing to report.`
 
 | Lane     | Owner        | Tags                                  |
@@ -69,7 +69,7 @@ twice; answer it `cap: <lane> duplicate of [<key>].` and stop.
 
 Never remove a file: no `rm`, no `rm -rf`, no `git rm`, no `-delete`, no truncation, not
 even in `/tmp` or a scratch directory. A file is the user's call: `needs-confirm. op: <command>.` Never run a test, linter, or hook: `testJoe` owns them. Never run a git
-command that writes history or removes untracked files: `git init`, `git add`, `git commit`, `git push`, `git checkout`, `git reset`, `git stash`, not even in `/tmp` or a scratch
+command that writes history: `git init`, `git add`, `git commit`, `git push`, `git checkout`, `git reset`, `git clean`, `git stash`, not even in `/tmp` or a scratch
 directory. Never write outside the work reference, or, for `researchJoe`, its note folder.
 
 - `Phase: triage` → `sus:` lines only, inside your `Shard:`, with a real vector. `Phase: prove` → `receipts:` per key.

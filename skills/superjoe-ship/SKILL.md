@@ -100,15 +100,15 @@ Deferred, never fixed:
 
 ## Agents
 
-| Task                          | Agent         | Lane      |
-| ----------------------------- | ------------- | --------- |
-| tests, coverage, ghost/delulu | `testJoe`     | `test`    |
-| concise goal-oriented docs    | `docuJoe`     | `doc`     |
-| trim bloat / over-engineering | `lazyJoe`     | `bloat`   |
-| write minimal surgical code   | `builderJoe`  | fix       |
-| strip builderJoe's extras     | `killJoe`     | `cleanup` |
-| find, vet, and note packages  | `researchJoe` | `deps`    |
-| orchestrate the loop          | main thread   | none      |
+| Task                          | Agent         | Lane    |
+| ----------------------------- | ------------- | ------- |
+| tests, coverage, ghost/delulu | `testJoe`     | `test`  |
+| concise goal-oriented docs    | `docuJoe`     | `doc`   |
+| trim bloat / over-engineering | `lazyJoe`     | `bloat` |
+| write minimal surgical code   | `builderJoe`  | fix     |
+| strip builderJoe's extras     | `killJoe`     | `clean` |
+| find, vet, and note packages  | `researchJoe` | `deps`  |
+| orchestrate the loop          | main thread   | none    |
 
 Rule: the main thread loops. Each agent does one step. Spawn `researchJoe` from any step
 when a dependency or fact needs checking.

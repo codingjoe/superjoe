@@ -15,7 +15,7 @@ skills. Each skill embeds the loop it needs.
 
 The main thread delegates in-scope proof without asking. Out-of-scope findings stay `side quest:` lines in the ledger and summary.
 
-Ask the user only for concrete heavy decisions, such as a heavy refactor or a long security
+Ask the user only for concrete heavy decisions, such as a heavy restructure or a long security
 investigation. Explain them in the main chat first. Never present a raw finding list.
 
 A `sec` candidate needs a real impact and a real exploit vector before proof: input, sink,
@@ -51,19 +51,19 @@ backtick around it. A decorated line is not a finding line, and the ledger canno
 Ratings ride the same line: `real: bug <what>. <why>. [src/orders.py:L38] bet: 9/10 cooked: 8/10`.
 A `receipts:` block opens under the `real:` line above it and carries neither lane nor key.
 A finding with no file, like a dependency, keys on its subject: `[deps:<pkg>]`, `[docs:<topic>]`.
-A shard that maps clean closes with `clear: <lane> [shard:<path>] nothing to report.`, so
+A shard that maps with no findings closes with `clear: <lane> [shard:<path>] nothing to report.`, so
 the reduce can prove every shard answered.
 
 ## Never
 
 - Never remove a file: no `rm`, no `rm -rf`, no `git rm`, no `-delete`, no truncation, not
   even in `/tmp` or a scratch directory. Removing a file is the user's call, asked for as
-  `needs-confirm. op: <command>.` Scratch a joe creates stays put for the user to clean up.
+  `needs-confirm. op: <command>.` Scratch a joe creates stays put for the user to remove.
   The one exception is `killJoe`, which may delete a test file that `builderJoe` created in
   its sweep.
-- Never run a git command that writes history: `git init`, `git add`, `git commit`,
-  `git push`, `git checkout`, `git reset`, `git clean`, `git stash`. Not in the workspace,
-  and not in `/tmp` or a scratch directory.
+- Never run a git command that writes history or removes untracked files: `git init`,
+  `git add`, `git commit`, `git push`, `git checkout`, `git reset`, `git stash`. Not in
+  the workspace, and not in `/tmp` or a scratch directory.
 - Never delete a file to resolve a finding. A `yeet:` is an edit; a whole file is a question.
 - Never write to GitHub, a forge, or any issue tracker: no `gh issue create`, no `gh pr create`,
   no comment, review, label, release, or `gh api` write. Read-only `gh` calls are allowed.
@@ -88,7 +88,7 @@ frozen diff. Read your diff and the file it touches. Never open a neighbour's sh
 signatures you call are enough to judge your own lines.
 
 - Triage stays in the shard: every `sus:`, `yeet:`, and `ghost:` line keys on a line the
-  shard owns. Found something outside it? That is the neighbour's row, so leave it.
+  shard owns. Found an issue outside it? That is the neighbour's row, so leave it.
 - Prove may leave it: an in-scope key may follow a call into another shard, and the
   reduce routes that finding to the shard that owns its key. Outside every shard is out
   of scope: `side quest:`.
@@ -122,7 +122,7 @@ In `superjoe-ship`, `killJoe` also runs after `builderJoe` cuts a flagged branch
 runs after `docuJoe`, so the docs survive.
 
 The fixer lanes sit outside the reviewer table: `builderJoe` is `fix`, `killJoe` is
-`clean`. `killJoe` reports each removal as `strip: clean <what>. [path:L<line>]`.
+`cleanup`. `killJoe` reports each removal as `strip: cleanup <what>. [path:L<line>]`.
 
 ## Reference notes
 
@@ -184,7 +184,7 @@ silent edit: `needs-confirm. op: echo .cache/ >> .gitignore`.
 sus  bug  src/orders.py:L27          bare except hides every failure
 cap  sec  src/auth.py:L12            parameterized, `%` never sees user input
 real bug  src/orders.py:L27          label returns str, caller unpacks a tuple   bet: 9/10 cooked: 8/10
-clear bug shard:src/money.py         mapped clean
+clear bug shard:src/money.py         mapped with no findings
 kept deps deps:httpx                      maintained, 0.28.1 released 2026-08 (pypi)   note: .cache/joe/deps/httpx.md
 ```
 

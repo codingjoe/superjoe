@@ -43,7 +43,7 @@ One line per finding, no preamble, no summary, no prose between lines:
 The tag opens the line: no bullet, no number, no bold, no backtick. A decorated line is not
 a finding line. Ratings ride the same line: `bet: N/10 cooked: N/10`. A `receipts:` block
 opens under the `real:` line above it. A finding with no file keys on its subject:
-`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps clean closes with
+`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps with no findings closes with
 `clear: <lane> [shard:<path>] nothing to report.`
 
 | Lane     | Owner        | Tags                                  |
@@ -165,13 +165,13 @@ Find candidates first, then evaluate them. Three routes, cheapest first.
 
 Curated, maintained lists per platform and framework. They live on GitHub, so read them with `gh`.
 
-- Meta-index of every list: `gh repo view sindresorhus/awesome`
-- Python: `gh repo view vinta/awesome-python`
-- Django: `gh repo view wsvincent/awesome-django`
-- FastAPI: `gh repo view mjhea0/awesome-fastapi`
-- Node.js: `gh repo view sindresorhus/awesome-nodejs`
-- Go: `gh repo view avelino/awesome-go`
-- Rust: `gh repo view rust-unofficial/awesome-rust`
+- Meta-index of every list: `gh repo view sindresorhus/Awesome`
+- Python: `gh repo view vinta/Awesome-python`
+- Django: `gh repo view wsvincent/Awesome-django`
+- FastAPI: `gh repo view mjhea0/Awesome-fastapi`
+- Node.js: `gh repo view sindresorhus/Awesome-nodejs`
+- Go: `gh repo view avelino/Awesome-go`
+- Rust: `gh repo view rust-unofficial/Awesome-rust`
 
 `gh repo view` renders the README for reading. To grep, pull the raw markdown via the API:
 
@@ -180,21 +180,21 @@ gh api repos/<owner>/<repo>/readme --jq '.content' | base64 -d | grep -iA3 '<top
 gh api repos/<owner>/<repo>/readme --jq '.content' | base64 -d | grep -oE 'https://github.com/[^ )]+' | grep -i '<topic>'
 ```
 
-Missing a framework? Find its awesome list on the meta-index, or search GitHub for `awesome <framework>`.
+Missing a framework? Find its Awesome list on the meta-index, or search GitHub for `Awesome <framework>`.
 
 ### GitHub
 
 ```bash
 gh search repos "<topic>" language:<lang> --sort stars --order desc      # most-starred for a topic
 gh search repos "topic:<topic> pushed:>2026-01-01"                       # recently active
-gh search repos "topic:awesome <framework>" --sort stars --order desc    # awesome list for a framework
+gh search repos "topic:Awesome <framework>" --sort stars --order desc    # Awesome list for a framework
 ```
 
 ### Index-native search
 
 - npm: `npm search <query> --json` (already above; the built-in discoverer)
 - crates.io: `curl -s "https://crates.io/api/v1/crates?q=<query>&page_size=20&sort=downloads" | jq -r '.crates[] | "\(.name)\t\(.max_version)\t\(.downloads)"'`
-- PyPI removed keyword search from its JSON API; discover via awesome lists or GitHub, then confirm against the PyPI JSON above.
+- PyPI removed keyword search from its JSON API; discover via Awesome lists or GitHub, then confirm against the PyPI JSON above.
 
 ## WebSearch
 

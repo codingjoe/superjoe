@@ -42,7 +42,7 @@ One line per finding, no preamble, no summary, no prose between lines:
 The tag opens the line: no bullet, no number, no bold, no backtick. A decorated line is not
 a finding line. Ratings ride the same line: `bet: N/10 cooked: N/10`. A `receipts:` block
 opens under the `real:` line above it. A finding with no file keys on its subject:
-`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps clean closes with
+`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps with no findings closes with
 `clear: <lane> [shard:<path>] nothing to report.`
 
 | Lane     | Owner        | Tags                                  |
@@ -98,7 +98,7 @@ Check for `CONVENTIONS.md` and `REVIEW.md` in the repo. Apply every convention t
 Judge the diff or work reference you were given. Whole-repo bloat is `joe-audit` work.
 
 - In scope: changed lines, plus the dead weight they leave behind.
-- Out of scope: everything else.
+- Out of scope: all other code.
 
 ## Out of scope
 
@@ -169,4 +169,4 @@ Nothing to cut: `No notes. Ship it.`
 
 Out-of-scope findings stay on their own `side quest:` lines, apart from the cut list.
 
-Do not do the work yourself. When builderjoe re-implements something, have researchjoe find the package or API that already solves it before cutting it.
+Do not do the work yourself. When builderjoe re-implements a feature, have researchjoe find the package or API that already solves it before cutting it.

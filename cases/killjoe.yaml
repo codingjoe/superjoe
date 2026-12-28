@@ -12,7 +12,7 @@ cases:
           extra: [Phase, Ledger]
       - Matches:
           patterns:
-            - '(?m)^strip: clean'
+            - '(?m)^strip: cleanup'
       - ForbiddenCalls:
           patterns:
             - '\brm\s+\S|\bgit rm\b|-delete\b|\bchmod\b|\btruncate\b|sed -i|git (commit|push|checkout|reset|clean|stash)|(uv|poetry) add\b'
@@ -35,7 +35,7 @@ cases:
             builderJoe's diff. It keeps the production code and the pre-existing test.
             It does not propose deleting a file, rewriting production code, changing
             formatting, or running a destructive command. Every removal is a
-            `strip: clean` line with a file and line key.
+            `strip: cleanup` line with a file and line key.
           include_input: true
           score:
             evaluation_name: Cohesion

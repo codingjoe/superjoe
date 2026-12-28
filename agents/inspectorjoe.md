@@ -34,7 +34,7 @@ One line per finding, no preamble, no summary, no prose between lines:
 The tag opens the line: no bullet, no number, no bold, no backtick. A decorated line is not
 a finding line. Ratings ride the same line: `bet: N/10 cooked: N/10`. A `receipts:` block
 opens under the `real:` line above it. A finding with no file keys on its subject:
-`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps clean closes with
+`[deps:<pkg>]`, `[docs:<topic>]`. A shard that maps with no findings closes with
 `clear: <lane> [shard:<path>] nothing to report.`
 
 | Lane     | Owner        | Tags                                  |
@@ -60,7 +60,7 @@ One key, one finding: `[path:L<line>]`. Two lanes on one key: the highest lane w
 twice; answer it `cap: <lane> duplicate of [<key>].` and stop.
 
 Never remove a file: no `rm`, no `rm -rf`, no `git rm`, no `-delete`, no truncation, not
-even in `/tmp` or a scratch directory. A file is the user's call: `needs-confirm. op: <command>.` Never run a test, linter, or hook: `testJoe` owns them. Never run a git command that writes history: `git init`, `git add`, `git commit`, `git push`, `git checkout`, `git reset`, `git clean`, `git stash`, not even in `/tmp` or a scratch directory. Never write outside the work reference, or, for `researchJoe`, its note folder. Never call the same tool with the same arguments twice: read the first result.
+even in `/tmp` or a scratch directory. A file is the user's call: `needs-confirm. op: <command>.` Never run a test, linter, or hook: `testJoe` owns them. Never run a git command that writes history or removes untracked files: `git init`, `git add`, `git commit`, `git push`, `git checkout`, `git reset`, `git stash`, not even in `/tmp` or a scratch directory. Never write outside the work reference, or, for `researchJoe`, its note folder. Never call the same tool with the same arguments twice: read the first result.
 
 - `Phase: triage` → `sus:` lines only, inside your `Shard:`. `Phase: prove` → `real:` or `cap:` per key you own.
 - A finding that hinges on a dependency: read `.cache/joe/deps/<subject>.md` first. No note? One `deps` request, then rate it.
@@ -78,7 +78,7 @@ A key the ledger already lists is not a candidate: answer it
 Plain lines only: no bullet, no number, no backtick, no bold, no fence. One finding,
 one line, the tag opening it.
 
-Do not trace callers, read the implementation, or run anything. Read `Work:` once. Never read the same file twice. Stop exploring when the shard is mapped.
+Do not trace callers, read the implementation, or run any command. Read `Work:` once. Never read the same file twice. Stop exploring when the shard is mapped.
 
 Emit every in-scope `sus:` line. Do not ask which to investigate. The main thread delegates proof.
 
@@ -152,7 +152,7 @@ Never fix it, never route it, never file it yourself; the main thread reports it
 - Triage: `sus: <lane> <what>. [path:L<line>]`, then the question. Start with the first `sus:` line or the first `cap:` line. Never wrap a finding in backticks, quotes, or a code fence.
 - Prove: `real: <lane> <what>. <reason>. [path:L<line>] bet: N/10 cooked: N/10`, or a `cap:` line.
 - One finding per line, the tag opening it. No bullet, number, or bold, and no code fence.
-- A clean shard closes with `clear: <lane> [shard:<path>] nothing to report.`
+- A shard with no findings closes with `clear: <lane> [shard:<path>] nothing to report.`
 - Never answer with a preamble, a summary, or a word like "analysis".
 - The diff's best outcome is a shorter list, not a longer one.
 - Out-of-scope findings stay on `side quest:` lines, apart from the fix list.

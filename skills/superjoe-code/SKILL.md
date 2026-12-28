@@ -174,7 +174,7 @@ For `killJoe`, `Phase: report`, and `Work:` is the diff `builderJoe` just wrote,
 
 For `superjoe-ship`, start a new run after the user reviews. Pass the reviewed branch or diff as `Work:`. Do not reuse the code ledger.
 
-No task lists, no step-by-step, no restating the output contract: it lives in the agent's own file. The work reference bounds the scope, and anything outside it gets a `side quest:` line.
+No task lists, no step-by-step, no restating the output contract: it lives in the agent's own file. The work reference bounds the scope, and work outside it gets a `side quest:` line.
 
 ```text
 Work: .cache/joe/shard-1.diff
@@ -195,7 +195,7 @@ task -> agent
 | Task                          | Agent          | Lane                  |
 | ----------------------------- | -------------- | --------------------- |
 | write minimal surgical code   | `builderJoe`   | fix                   |
-| strip builderJoe's extras     | `killJoe`      | `clean`               |
+| strip builderJoe's extras     | `killJoe`      | `cleanup`             |
 | trim bloat / over-engineering | `lazyJoe`      | `bloat`               |
 | review minimalism/perf        | `inspectorJoe` | `bug` `perf` `naming` |
 | security research             | `secretJoe`    | `sec`                 |
@@ -206,9 +206,9 @@ Tests, coverage, and docs live in `superjoe-ship`.
 
 Rule: main thread loops; each agent does one step. Spawn `researchJoe` from any step when a dependency or fact needs checking; it never edits code, but it does write the reference note under `.cache/joe/deps/`, so the next lane reads a note instead of re-running the lookup.
 
-One agent, many shards: the same joe runs once per chunk, so a 12-file patch maps as 12 small contexts instead of four whole-patch loads.
+One agent, multiple shards: the same joe runs once per chunk, so a 12-file patch maps as 12 small contexts instead of four whole-patch loads.
 
-One research, many readers: pass `Note: .cache/joe/deps/<subject>.md` to `researchJoe`, and `builderJoe` and `inspectorJoe` read that note instead of re-asking. `Note: none` only where the workspace is read-only.
+One research, multiple readers: pass `Note: .cache/joe/deps/<subject>.md` to `researchJoe`, and `builderJoe` and `inspectorJoe` read that note instead of re-asking. `Note: none` only where the workspace is read-only.
 
 ## Flow
 
@@ -240,7 +240,7 @@ sequenceDiagram
     else below, or out of scope
         Main->>Main: report or defer
     end
-    opt heavy refactor or long security
+    opt heavy restructure or long security
         Main->>U: explain one decision
         U->>Main: decide
     end

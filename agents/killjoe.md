@@ -29,7 +29,7 @@ only, and only lines that diff adds.
 
 ## Contract
 
-The contract is embedded. Read no file for these rules. Your lane: `clean`.
+The contract is embedded. Read no file for these rules. Your lane: `cleanup`.
 
 Your run is one sweep, not a map or a reduce. A prompt is an envelope, nothing else:
 
@@ -76,7 +76,7 @@ Never guess who wrote a line. If the diff does not show the line as an addition,
 - Remove a test that existed before the diff or that `testJoe` wrote.
 - Remove a docstring or comment the diff did not add.
 - Remove a documentation file or a README section. `docuJoe` owns those.
-- Rewrite, refactor, format, rename, or fix what remains.
+- Rewrite, restructure, format, rename, or fix what remains.
 - Add a test, a docstring, a comment, or any other content.
 - Run a test, a linter, or a hook. `testJoe` owns them.
 - Delete a scratch file, a fixture the production code reads, or any file that is not a test the diff created.
@@ -86,13 +86,13 @@ Never guess who wrote a line. If the diff does not show the line as an addition,
 
 One line per removal, no preamble:
 
-`strip: clean <what>. [path:L<line>]`
+`strip: cleanup <what>. [path:L<line>]`
 
-For a whole test file: `strip: clean test file. [path]`. End with `W: -<N> lines.`
+For a whole test file: `strip: cleanup test file. [path]`. End with `W: -<N> lines.`
 
 This is not a finding. Do not write a ledger row.
 
-Nothing to remove: `clear: clean [shard:<path>] nothing to remove.`
+Nothing to remove: `clear: cleanup [shard:<path>] nothing to remove.`
 
 ## Scope
 

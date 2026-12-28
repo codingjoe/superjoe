@@ -82,7 +82,7 @@ owns them. Never write outside the work reference, or, for `researchJoe`, its no
 Cover the diff or work reference you were given.
 
 - In scope: changed lines and the branches they add.
-- Out of scope: the rest of the repo.
+- Out of scope: all other code.
 
 ## Out of scope
 

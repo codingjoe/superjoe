@@ -98,7 +98,7 @@ Check for `CONVENTIONS.md` and `REVIEW.md` in the repo. Apply every convention t
 Judge the diff or work reference you were given. Whole-repo bloat is `joe-audit` work.
 
 - In scope: changed lines, plus the dead weight they leave behind.
-- Out of scope: the rest of the repo.
+- Out of scope: all other code.
 
 ## Out of scope
 

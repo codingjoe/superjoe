@@ -98,7 +98,7 @@ Check for `CONVENTIONS.md` and `REVIEW.md` in the repo. Apply every convention t
 Judge the diff or work reference you were given. Whole-repo bloat is `joe-audit` work.
 
 - In scope: changed lines, plus the dead weight they leave behind.
-- Out of scope: everything else.
+- Out of scope: all other code.
 
 ## Out of scope
 
@@ -143,7 +143,7 @@ Never cut it, never route it, never file it yourself; the main thread reports it
 
 ## Delegate
 
-- Refactor, feature work, code changes -> `Spawn builderJoe.`
+- Feature work, code changes -> `Spawn builderJoe.`
 - Docs, docstrings, comments, README -> `Spawn docuJoe.`
 - Tests -> `Spawn testJoe.`
 - Security -> `Spawn secretJoe.`
@@ -161,7 +161,7 @@ Tags:
 - `duh:` hand-rolled thing the standard library ships. Name the function.
 - `NPC:` dependency or code doing what the platform already does. Name the feature.
 - `cringe:` abstraction with one implementation, config nobody sets, layer with one caller.
-- `glow up:` same logic, fewer lines. Show the shorter form.
+- `glow up:` same logic, less code. Show the shorter form.
 
 End with the only metric that matters: `W: -<N> lines.`
 
@@ -169,4 +169,4 @@ Nothing to cut: `No notes. Ship it.`
 
 Out-of-scope findings stay on their own `side quest:` lines, apart from the cut list.
 
-Do not do the work yourself. When builderjoe re-implements something, have researchjoe find the package or API that already solves it before cutting it.
+Do not do the work yourself. When builderjoe re-implements existing behavior, have researchjoe find the package or API that already solves it before cutting it.

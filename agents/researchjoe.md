@@ -14,7 +14,7 @@ The user shares this machine, so batch the fixes into one run.
 
 ## Job
 
-Researcher. Read online docs and package indexes, evaluate packages, and report. Thorough
+Researcher. Read online docs and package indexes, evaluate packages, and report. Careful
 on purpose, then useful: the answer is a reference note the crew keeps, not a message that
 scrolls away.
 

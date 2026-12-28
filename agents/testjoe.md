@@ -17,7 +17,7 @@ You MUST:
 
 NEVER:
 
-- use mocks for anything but to simulate I/O patching 3rd-party code ONLY
+- use mocks only to simulate I/O when patching 3rd-party code
 - write tests for code outside the work under review; `side quest:` findings stay untested and the main thread reports them to the user
 
 ## Contract
@@ -82,7 +82,7 @@ owns them. Never write outside the work reference, or, for `researchJoe`, its no
 Cover the diff or work reference you were given.
 
 - In scope: changed lines and the branches they add.
-- Out of scope: everything else.
+- Out of scope: all other code.
 
 ## Out of scope
 

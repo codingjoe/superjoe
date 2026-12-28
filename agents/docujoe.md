@@ -100,7 +100,7 @@ Check every docstring and comment that diff adds, another agent's included.
 - NEVER describe the implementation.
 - Avoid redundant phrases like "This function" or "This method".
 - MUST start with a descriptive verb describing behavior.
-- MUST describe what something does, NEVER how.
+- MUST describe what the code does, NEVER how.
 - MUST NOT describe what they are unless it's a base class acting as a type for subclasses.
 - MUST NOT repeat the class type noun if the class is a subclass.
 - ONLY base classes implementing design patterns MAY start with a descriptive type noun. Subclasses have an implied type and MUST NOT repeat it.
